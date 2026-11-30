@@ -4,207 +4,283 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kathak Bytes - Gadmin7</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&display=swap">
     <style>
         :root {
-            --text: #2c3e50;
-            --muted: #5f6f80;
-            --line: #e8edf2;
-            --card: #ffffff;
-            --bg: #f8fafc;
-            --accent: #3498db;
+            --ink: #26221f;
+            --muted: #77706a;
+            --line: #dedad6;
+            --bg: #faf9f8;
+            --alta: #b4232f; /* the red dye worn on a dancer's hands and feet */
+            --serif: "Tiro Devanagari Hindi", Georgia, serif;
         }
 
         * { box-sizing: border-box; }
 
         body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
             margin: 0;
-            color: var(--text);
+            font-family: var(--serif);
+            font-size: 1.06rem;
+            line-height: 1.75;
+            color: var(--ink);
             background: var(--bg);
         }
 
         .page-wrap {
-            max-width: 980px;
+            max-width: 1080px;
             margin: 0 auto;
-            padding: 20px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .circle-bg {
-            position: absolute;
-            top: -140px;
-            left: -120px;
-            width: 420px;
-            height: 420px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 40% 40%, #dff0ff 0%, #eef6ff 45%, rgba(238, 246, 255, 0) 70%);
-            z-index: 0;
-            pointer-events: none;
+            padding: 20px 28px 90px;
         }
 
         #main-nav {
-            background-color: #f7f7f7;
-            padding: 10px 15px;
-            border-radius: 6px;
-            border: 1px solid #eee;
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 20px;
-            margin-bottom: 26px;
-            position: relative;
-            z-index: 2;
+            gap: 6px 24px;
+            padding: 10px 0;
+            font-family: Arial, sans-serif;
+            font-size: 0.88rem;
         }
 
-        #main-nav .nav-link {
-            text-decoration: none;
-            color: var(--text);
-            font-weight: bold;
-            transition: color 0.3s;
-        }
-
+        #main-nav .nav-link { color: var(--muted); text-decoration: none; }
         #main-nav .nav-link:hover,
-        #main-nav .nav-link.active {
-            color: var(--accent);
-        }
+        #main-nav .nav-link.active { color: var(--alta); }
 
+        /* ---------- Hero: the teental cycle around a mudra ---------- */
         .hero {
-            margin-bottom: 26px;
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            align-items: center;
+            gap: 70px;
+            padding: 34px 0 60px;
+        }
+
+        .taal {
             position: relative;
-            z-index: 1;
+            width: 420px;
+            max-width: 100%;
+            aspect-ratio: 1;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
         }
 
-        .hero-image {
-            border-radius: 14px;
-            overflow: hidden;
-            height: 320px;
-            width: 100%;
+        .taal::before {
+            content: "";
+            position: absolute;
+            inset: 17%;
             border: 1px solid var(--line);
-            box-shadow: 0 8px 20px rgba(44, 62, 80, 0.08);
-            background: #dfeaf6;
-            margin-bottom: 16px;
+            border-radius: 50%;
         }
 
-        .hero-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
+        .taal:focus-visible { outline: 2px solid var(--alta); outline-offset: 4px; border-radius: 50%; }
+
+        .mudra {
+            position: absolute;
+            inset: 24%;
+            border-radius: 50%;
+            overflow: hidden;
         }
 
-        .hero-copy h1 {
-            margin: 0 0 8px;
-            font-size: 2rem;
+        .mudra span {
+            position: absolute;
+            inset: 0;
+            background: url("images/hastmudra_beach.jpeg") var(--x) 0 / 430% auto no-repeat;
+            opacity: 0;
+            transition: opacity 1.2s;
         }
 
-        .hero-copy p {
+        .mudra span.on { opacity: 1; }
+
+        .bol,
+        .beat {
+            position: absolute;
+            left: calc(50% + var(--cx) * 1%);
+            top: calc(50% + var(--cy) * 1%);
+            transform: translate(-50%, -50%);
+        }
+
+        .bol {
+            font-size: 0.95rem;
+            font-style: italic;
+            line-height: 1;
+            color: #8d857e;
+            transition: color 0.25s;
+        }
+
+        .beat {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #c9c3bd;
+            transition: background 0.25s, box-shadow 0.25s;
+        }
+
+        .beat.on { background: var(--alta); box-shadow: 0 0 0 4px var(--alta); }
+        .bol.on { color: var(--alta); }
+        .beat.sam:not(.on) { background: var(--bg); box-shadow: 0 0 0 1.5px var(--alta); }
+
+        .deva {
             margin: 0;
-            color: var(--muted);
-            max-width: 620px;
+            font-size: 5.4rem;
+            line-height: 1.25;
+            color: var(--alta);
         }
 
-        .entry-list {
+        .hero h1 {
+            margin: 0 0 16px;
+            font-size: 1.7rem;
+            font-weight: 400;
+            line-height: 1.3;
+        }
+
+        .hero-copy p:last-child { margin: 0; max-width: 24em; color: var(--muted); }
+
+        /* ---------- Bytes ---------- */
+        .below {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 150px;
+            gap: 90px;
+            align-items: start;
+        }
+
+        .byte { border-top: 1px solid var(--line); }
+        .byte:last-child { border-bottom: 1px solid var(--line); }
+
+        .byte summary {
+            display: grid;
+            grid-template-columns: 70px 1fr;
+            padding: 26px 0;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .byte summary::-webkit-details-marker { display: none; }
+        .byte summary:focus-visible { outline: 2px solid var(--alta); outline-offset: 2px; }
+
+        .byte-num { font-size: 2.3rem; line-height: 1; color: #c2bbb4; transition: color 0.25s; }
+        .byte summary:hover .byte-num,
+        .byte[open] .byte-num { color: var(--alta); }
+
+        .byte-head > span { display: block; }
+        .byte-theme { font-size: 0.88rem; line-height: 1.3; color: var(--muted); }
+        .byte h2 { margin: 4px 0; font-size: 1.5rem; font-weight: 400; line-height: 1.3; }
+        .byte-teaser { color: var(--muted); }
+
+        .byte-text { max-width: 36em; padding: 0 0 34px 70px; }
+        .byte-text p { margin: 0 0 1.1em; }
+        .byte-text .entry-stanza { padding-left: 28px; font-style: italic; }
+        .byte-text .entry-quote { margin: 1.6em 0 0; font-size: 1.22rem; line-height: 1.6; color: var(--alta); }
+
+        /* ---------- Exam timeline: years on the side, certificate on hover ---------- */
+        .certs { position: sticky; top: 160px; padding-top: 26px; }
+
+        .certs ol {
+            position: relative;
             list-style: none;
             margin: 0;
             padding: 0;
-            display: grid;
-            gap: 14px;
+            border-left: 1px solid #c9c3bd;
+        }
+
+        .cert {
             position: relative;
-            z-index: 1;
+            display: block;
+            width: 100%;
+            padding: 8px 0 8px 20px;
+            border: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+            line-height: 1.35;
+            text-align: left;
+            cursor: zoom-in;
         }
 
-        .entry-card {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-left: 4px solid var(--accent);
-            border-radius: 10px;
-            padding: 16px 18px;
-            box-shadow: 0 2px 6px rgba(44, 62, 80, 0.04);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        .cert::before {
+            content: "";
+            position: absolute;
+            left: -5px;
+            top: 15px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 1px solid #8d857e;
+            transition: background 0.2s, border-color 0.2s;
         }
 
-        .entry-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(44, 62, 80, 0.1);
-        }
+        .cert span { display: block; }
+        .cert .name { font-size: 0.85rem; color: var(--muted); }
+        .cert:hover .year,
+        .cert:focus-visible .year { color: var(--alta); }
+        .cert:hover::before,
+        .cert:focus-visible::before { background: var(--alta); border-color: var(--alta); }
+        .cert:focus-visible { outline: none; }
 
-        .entry-meta {
-            color: #6f7f90;
-            font-size: 0.9rem;
-            margin-bottom: 6px;
-        }
-
-        .entry-title {
-            margin: 0 0 8px;
-            font-size: 1.1rem;
-        }
-
-        .entry-card p {
+        .peek {
+            position: absolute;
+            right: calc(100% + 26px);
+            bottom: 0;
+            width: 430px;
             margin: 0;
+            padding: 10px;
+            background: #fff;
+            box-shadow: 0 10px 40px rgba(38, 34, 31, 0.18);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(10px);
+            transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+            pointer-events: none;
+            z-index: 5;
         }
 
-        .entry-expand {
-            margin-top: 10px;
-            border-top: 1px dashed var(--line);
-            padding-top: 10px;
+        .certs ol:hover li:not(:hover) .peek { opacity: 0; visibility: hidden; }
+        .certs li:hover .peek,
+        .cert:focus-visible + .peek { opacity: 1; visibility: visible; transform: none; }
+        .peek img { display: block; width: 100%; height: auto; }
+        .peek figcaption { margin-top: 6px; font-size: 0.85rem; line-height: 1.4; color: var(--muted); }
+
+        .cert-dialog { border: 0; padding: 14px; max-width: min(94vw, 1000px); font-family: var(--serif); color: var(--ink); }
+        .cert-dialog::backdrop { background: rgba(38, 34, 31, 0.75); }
+        .cert-dialog img { display: block; max-width: 100%; max-height: 78vh; margin: 0 auto; }
+        .cert-dialog form { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; }
+        .cert-dialog button { font: inherit; border: 0; background: none; color: var(--alta); cursor: pointer; }
+
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 26px; padding: 20px 0 44px; text-align: center; }
+            .below { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+            .certs { position: static; padding: 0; }
+            .certs ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); row-gap: 14px; border-left: 0; }
+            .certs li { border-top: 1px solid #c9c3bd; }
+            .cert { padding: 16px 0 8px; }
+            .cert::before { left: 0; top: -5px; }
         }
 
-        .entry-expand summary {
-            cursor: pointer;
-            color: var(--accent);
-            font-weight: bold;
-            outline: none;
-            list-style: none;
+        @media (max-width: 900px), (hover: none) {
+            .peek { display: none; }
         }
 
-        .entry-expand summary::-webkit-details-marker {
-            display: none;
+        @media (max-width: 520px) {
+            .page-wrap { padding: 12px 18px 60px; }
+            .deva { font-size: 4rem; }
+            .bol { font-size: 0.82rem; }
+            .byte summary { grid-template-columns: 44px 1fr; }
+            .byte-text { padding-left: 0; }
         }
 
-        .entry-expand summary::before {
-            content: "Read full byte +";
-        }
-
-        .entry-expand[open] summary::before {
-            content: "Hide full byte -";
-        }
-
-        .entry-content {
-            margin-top: 10px;
-            color: #3a4b5d;
-        }
-
-        .entry-content p {
-            margin: 0 0 12px;
-        }
-
-        .entry-quote {
-            margin: 14px 0;
-            padding: 10px 14px;
-            border-left: 3px solid var(--accent);
-            background: #f4f9ff;
-            border-radius: 6px;
-            font-style: italic;
-        }
-
-        .entry-stanza {
-            margin: 0 0 12px;
-            color: #3a4b5d;
-        }
-
-        @media (max-width: 760px) {
-            .hero-image {
-                height: 220px;
-            }
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; }
         }
     </style>
 </head>
 <body>
     <div class="page-wrap">
-        <div class="circle-bg" aria-hidden="true"></div>
-
         <nav id="main-nav">
             <a href="index.html" class="nav-link">Home</a>
             <a href="data/GauriToshniwalResume.pdf" target="_blank" class="nav-link">Resume</a>
@@ -217,71 +293,195 @@
 
         <main>
             <section class="hero">
-                <div class="hero-image">
-                    <img src="images/hastmudra_beach.jpeg" alt="Kathak dance pose in motion">
-                </div>
+                <button type="button" class="taal" id="taal" aria-pressed="false" aria-label="Pause the sixteen-beat teental cycle" title="Teental, 16 beats. Click to pause">
+                    <span class="mudra" id="mudra"></span>
+                </button>
                 <div class="hero-copy">
+                    <p class="deva" lang="hi">कथ्थक</p>
                     <h1>Kathak Bytes</h1>
-                    <p>
-                        Small reflections from the world of Kathak where rhythm meets thought, and practice meets perspective.
-                    </p>
+                    <p>Small reflections from the world of Kathak where rhythm meets thought, and practice meets perspective.</p>
                 </div>
             </section>
 
-            <ul class="entry-list">
-                <li class="entry-card">
-                    <div class="entry-meta">Byte 1 • Mind and Body</div>
-                    <h2 class="entry-title">Is This for Real?</h2>
-                    <p>Have you ever danced perfectly... only in your head?</p>
-                    <details class="entry-expand">
-                        <summary></summary>
-                        <article class="entry-content">
-                            <p>Have you ever danced perfectly... only in your head?</p>
-                            <p>You watch your guru. Or a friend. Somewhere along the way, a map gets created - clear, precise, almost convincing. You feel like you're doing exactly the same thing. In your mind, everything aligns.</p>
-                            <p>And then something interrupts that belief: maybe it's a passing glance in the mirror, maybe a photograph frozen in time, maybe someone else dancing next to you. Suddenly, there is a pause. Because what you felt and what you see are not the same.</p>
+            <div class="below">
+                <section class="bytes" aria-label="Bytes">
+                <details class="byte">
+                    <summary>
+                        <span class="byte-num">1</span>
+                        <span class="byte-head">
+                            <span class="byte-theme">Mind and Body</span>
+                            <h2>Is This for Real?</h2>
+                            <span class="byte-teaser">Have you ever danced perfectly... only in your head?</span>
+                        </span>
+                    </summary>
+                    <div class="byte-text">
+                        <p>You watch your guru. Or a friend. Somewhere along the way, a map gets created - clear, precise, almost convincing. You feel like you're doing exactly the same thing. In your mind, everything aligns.</p>
+                        <p>And then something interrupts that belief: maybe it's a passing glance in the mirror, maybe a photograph frozen in time, maybe someone else dancing next to you. Suddenly, there is a pause. Because what you felt and what you see are not the same.</p>
 
-                            <p class="entry-stanza">The posture is slightly off.<br>The arm does not quite extend the way you imagined.<br>The energy lands somewhere else.</p>
+                        <p class="entry-stanza">The posture is slightly off.<br>The arm does not quite extend the way you imagined.<br>The energy lands somewhere else.</p>
 
-                            <p>It's unsettling in a quiet way. The mind insists, "but I'm doing it right." The body replies, "not quite." Somewhere between the two lies the real practice.</p>
-                            <p>In Kathak, we learn so much by observing - absorbing from the guru, from others, from fleeting moments. But translating that into our own body is a different journey altogether. It's not imitation. It's negotiation.</p>
+                        <p>It's unsettling in a quiet way. The mind insists, "but I'm doing it right." The body replies, "not quite." Somewhere between the two lies the real practice.</p>
+                        <p>In Kathak, we learn so much by observing - absorbing from the guru, from others, from fleeting moments. But translating that into our own body is a different journey altogether. It's not imitation. It's negotiation.</p>
 
-                            <p class="entry-stanza">Between what you see,<br>what you think you're doing,<br>and what is actually happening.</p>
+                        <p class="entry-stanza">Between what you see,<br>what you think you're doing,<br>and what is actually happening.</p>
 
-                            <p>Slowly, you begin to rely less on the imagined version and more on awareness: the angle of your wrist, the weight in your step, whether you are truly arriving on the sam or only assuming you did.</p>
-                            <p>To reach one honest dha, you cannot depend on memory or assumption. You have to be present. Fully. And somewhere in that presence, something deeper begins to unfold.</p>
-                            <p>You're no longer just correcting movement - you're observing yourself without distortion, without imagination.</p>
+                        <p>Slowly, you begin to rely less on the imagined version and more on awareness: the angle of your wrist, the weight in your step, whether you are truly arriving on the sam or only assuming you did.</p>
+                        <p>To reach one honest dha, you cannot depend on memory or assumption. You have to be present. Fully. And somewhere in that presence, something deeper begins to unfold.</p>
+                        <p>You're no longer just correcting movement - you're observing yourself without distortion, without imagination.</p>
 
-                            <p class="entry-stanza">Breath. Weight. Balance. Attention.<br>Again and again, you return.</p>
+                        <p class="entry-stanza">Breath. Weight. Balance. Attention.<br>Again and again, you return.</p>
 
-                            <p>Without realizing it, practice turns into meditation: not the kind where you sit still, but the kind where every step demands awareness and every beat asks for honesty.</p>
-                            <p class="entry-quote">In Kathak, you may begin by learning to dance - but you stay because it quietly teaches you how to be present. And that goes far beyond dance.</p>
-                        </article>
-                    </details>
+                        <p>Without realizing it, practice turns into meditation: not the kind where you sit still, but the kind where every step demands awareness and every beat asks for honesty.</p>
+                        <p class="entry-quote">In Kathak, you may begin by learning to dance - but you stay because it quietly teaches you how to be present. And that goes far beyond dance.</p>
+                    </div>
+                </details>
+                <details class="byte">
+                    <summary>
+                        <span class="byte-num">2</span>
+                        <span class="byte-head">
+                            <span class="byte-theme">Practice Reflection</span>
+                            <h2>The Tale of the Left Foot</h2>
+                            <span class="byte-teaser">Do both your feet sound the same? That question stayed with me longer than I expected.</span>
+                        </span>
+                    </summary>
+                    <div class="byte-text">
+                        <p>In the early days of learning Kathak, I remember obsessing over the chap - that crisp, sharp sound that feels like punctuation in rhythm. My right foot seemed to know the secret. My left foot... not so much.</p>
+                        <p>I tried everything. Adjusting the placement, pressing differently, noticing how the second toe creates that slight bulge near the front. I would watch my right foot carefully, almost like it belonged to someone else - what are you doing that I am not?</p>
+                        <p>My mam would guide us through footwork using different parts - panja for chap, adi for dham. Each sound had a personality, a weight, a story. But still, the left foot resisted becoming its mirror.</p>
+                        <p>And then, one day, someone said something that quietly shifted everything: asymmetry is beautiful.</p>
+                        <p>Even two tablas do not sound exactly the same - so why should your feet?</p>
+                        <p>It felt strange at first. Tabla itself is built on contrast, not duplication. And yet here I was, demanding perfect symmetry from my own body.</p>
+                        <p>Kathak is full of mathematical precision - patterns, cycles, symmetry - but this stood out. This was different. This was human.</p>
+                        <p>The frustration softened.</p>
+                        <p>Do I still love that perfectly sharp chap from both feet? Absolutely. But I have also learned to listen differently - to accept, even appreciate, the subtle difference.</p>
+                        <p>Somewhere along the way, the practice became less about correction and more about conversation.</p>
+                    </div>
+                </details>
+                </section>
+
+                <aside class="certs" aria-label="Kathak exam certificates">
+                    <ol>
+                <li>
+                    <button type="button" class="cert" aria-label="Praveshika Pratham, 2008: open certificate">
+                        <span class="year">2008</span>
+                        <span class="name">Praveshika Pratham</span>
+                    </button>
+                    <figure class="peek">
+                        <img src="images/certificates/kathak/praveshika_pratham.webp" width="1200" height="930" alt="Praveshika Pratham Kathak exam certificate, 2008">
+                        <figcaption>Praveshika Pratham • 2008 • First class</figcaption>
+                    </figure>
                 </li>
-                <li class="entry-card">
-                    <div class="entry-meta">Byte 2 • Practice Reflection</div>
-                    <h2 class="entry-title">The Tale of the Left Foot</h2>
-                    <p>Do both your feet sound the same? That question stayed with me longer than I expected.</p>
-                    <details class="entry-expand">
-                        <summary></summary>
-                        <div class="entry-content">
-                            <p>In the early days of learning Kathak, I remember obsessing over the chap - that crisp, sharp sound that feels like punctuation in rhythm. My right foot seemed to know the secret. My left foot... not so much.</p>
-                            <p>I tried everything. Adjusting the placement, pressing differently, noticing how the second toe creates that slight bulge near the front. I would watch my right foot carefully, almost like it belonged to someone else - what are you doing that I am not?</p>
-                            <p>My mam would guide us through footwork using different parts - panja for chap, adi for dham. Each sound had a personality, a weight, a story. But still, the left foot resisted becoming its mirror.</p>
-                            <p>And then, one day, someone said something that quietly shifted everything: asymmetry is beautiful.</p>
-                            <p>Even two tablas do not sound exactly the same - so why should your feet?</p>
-                            <p>It felt strange at first. Tabla itself is built on contrast, not duplication. And yet here I was, demanding perfect symmetry from my own body.</p>
-                            <p>Kathak is full of mathematical precision - patterns, cycles, symmetry - but this stood out. This was different. This was human.</p>
-                            <p>The frustration softened.</p>
-                            <p>Do I still love that perfectly sharp chap from both feet? Absolutely. But I have also learned to listen differently - to accept, even appreciate, the subtle difference.</p>
-                            <p>Somewhere along the way, the practice became less about correction and more about conversation.</p>
-                        </div>
-                    </details>
+                <li>
+                    <button type="button" class="cert" aria-label="Praveshika Purna, 2012: open certificate">
+                        <span class="year">2012</span>
+                        <span class="name">Praveshika Purna</span>
+                    </button>
+                    <figure class="peek">
+                        <img src="images/certificates/kathak/praveshika_purna.webp" width="1200" height="882" alt="Praveshika Purna Kathak exam certificate, 2012">
+                        <figcaption>Praveshika Purna • 2012 • First class</figcaption>
+                    </figure>
                 </li>
-
-                
-            </ul>
+                <li>
+                    <button type="button" class="cert" aria-label="Madhyama Pratham, 2013: open certificate">
+                        <span class="year">2013</span>
+                        <span class="name">Madhyama Pratham</span>
+                    </button>
+                    <figure class="peek">
+                        <img src="images/certificates/kathak/madhyama_pratham.webp" width="1200" height="898" alt="Madhyama Pratham Kathak exam certificate, 2013">
+                        <figcaption>Madhyama Pratham • 2013 • First class</figcaption>
+                    </figure>
+                </li>
+                <li>
+                    <button type="button" class="cert" aria-label="Madhyama Purna, 2018: open certificate">
+                        <span class="year">2018</span>
+                        <span class="name">Madhyama Purna</span>
+                    </button>
+                    <figure class="peek">
+                        <img src="images/certificates/kathak/madhyama_purna.webp" width="1200" height="975" alt="Madhyama Purna Kathak exam certificate, 2018">
+                        <figcaption>Madhyama Purna • 2018 • First class</figcaption>
+                    </figure>
+                </li>
+                    </ol>
+                </aside>
+            </div>
         </main>
     </div>
+
+    <dialog class="cert-dialog" id="cert-dialog" aria-label="Kathak certificate">
+        <img id="cert-full" alt="">
+        <form method="dialog">
+            <span id="cert-caption"></span>
+            <button>Close</button>
+        </form>
+    </dialog>
+
+    <script>
+        // Teental: 16 beats in four groups of four. Sam is beat 1.
+        (function () {
+            const bols = "Dha Dhin Dhin Dha Dha Dhin Dhin Dha Dha Tin Tin Ta Ta Dhin Dhin Dha".split(" ");
+            const mudraX = ["4%", "27%", "50%", "73%", "100%"]; // where each of the five hands sits in the photo
+            const taal = document.getElementById("taal");
+            const mudra = document.getElementById("mudra");
+
+            function place(el, i, radius) {
+                const a = (i / bols.length) * 2 * Math.PI - Math.PI / 2;
+                el.style.setProperty("--cx", (Math.cos(a) * radius).toFixed(2));
+                el.style.setProperty("--cy", (Math.sin(a) * radius).toFixed(2));
+                el.setAttribute("aria-hidden", "true");
+                taal.appendChild(el);
+            }
+
+            const beats = bols.map((bol, i) => {
+                const dot = document.createElement("span");
+                dot.className = i === 0 ? "beat sam" : "beat";
+                place(dot, i, 33);
+                const label = document.createElement("span");
+                label.className = "bol";
+                label.textContent = bol;
+                place(label, i, 43);
+                return [dot, label];
+            });
+
+            const hands = mudraX.map((x) => {
+                const hand = document.createElement("span");
+                hand.style.setProperty("--x", x);
+                mudra.appendChild(hand);
+                return hand;
+            });
+
+            let count = 0;
+            function show() {
+                beats.forEach((pair, i) => pair.forEach((el) => el.classList.toggle("on", i === count % bols.length)));
+                const hand = Math.floor(count / 4) % hands.length;
+                hands.forEach((el, i) => el.classList.toggle("on", i === hand));
+            }
+            show();
+
+            let timer = null;
+            function setPlaying(on) {
+                clearInterval(timer);
+                timer = on ? setInterval(() => { count += 1; show(); }, 850) : null;
+                taal.setAttribute("aria-pressed", String(!on));
+            }
+            taal.addEventListener("click", () => setPlaying(timer === null));
+            setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        })();
+
+        // Certificates open full size on click or tap
+        (function () {
+            const dialog = document.getElementById("cert-dialog");
+            const full = document.getElementById("cert-full");
+            document.querySelectorAll(".cert").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const img = btn.nextElementSibling.querySelector("img");
+                    full.src = img.src;
+                    full.alt = img.alt;
+                    document.getElementById("cert-caption").textContent = btn.nextElementSibling.querySelector("figcaption").textContent;
+                    dialog.showModal();
+                });
+            });
+            dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+        })();
+    </script>
 </body>
 </html>
